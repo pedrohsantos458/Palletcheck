@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PalletCheck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; background: #020617; font-family: 'Sora', 'SF Pro Display', -apple-system, sans-serif; }
+  ::-webkit-scrollbar { display: none; }
+  input, textarea, button { font-family: inherit; }
+  button { border: none; cursor: pointer; }
+  textarea { resize: none; }
+
+  #app {
+    min-height: 100vh;
+    max-width: 480px;
+    margin: 0 auto;
+    background: linear-gradient(180deg, #020617 0%, #0f172a 100%);
+    position: relative;
+    padding-bottom: 80px;
+  }
+
+  /* ── LANDING ── */
+  #landing {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #020617 0%, #0a0f1e 40%, #0f172a 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .landing-bg1 {
+    position: absolute; top: 10%; left: 50%; transform: translateX(-50%);
+    width: 400px; height: 400px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(99,102,241,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .landing-bg2 {
+    position: absolute; bottom: 5%; left: 10%;
+    width: 200px; height: 200px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(59,130,246,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .landing-grid {
+    position: absolute; inset: 0; opacity: 0.03;
+    background-image: linear-gradient(rgba(99,102,241,1) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(99,102,241,1) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+  .landing-inner { position: relative; text-align: center; max-width: 400px; width: 100%; }
+  .landing-logo {
+    width: 80px; height: 80px; border-radius: 24px;
+    background: linear-gradient(135deg, #3b82f6, #6366f1, #8b5cf6);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 28px;
+    box-shadow: 0 20px 60px rgba(99,102,241,0.4), 0 0 0 1px rgba(99,102,241,0.2);
+    font-size: 36px;
+  }
+  .landing-title { font-size: 42px; font-weight: 900; color: white; letter-spacing: -0.03em; line-height: 1; margin-bottom: 4px; }
+  .landing-title span { background: linear-gradient(135deg, #3b82f6, #6366f1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .landing-sub { font-size: 14px; color: #475569; margin-bottom: 48px; letter-spacing: 0.05em; }
+  .landing-features { display: flex; flex-direction: column; gap: 12px; margin-bottom: 40px; }
+  .landing-feature {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 16px;
+    background: rgba(30,41,59,0.5);
+    border: 1px solid rgba(51,65,85,0.4);
+    border-radius: 14px; text-align: left;
+  }
+  .landing-feature span:first-child { font-size: 20px; }
+  .landing-feature span:last-child { font-size: 14px; color: #94a3b8; }
+  .btn-primary {
+    width: 100%; padding: 18px;
+    background: linear-gradient(135deg, #3b82f6, #6366f1);
+    border-radius: 18px; color: white;
+    font-size: 17px; font-weight: 800;
+    box-shadow: 0 8px 40px rgba(99,102,241,0.5);
+    letter-spacing: 0.02em; margin-bottom: 12px;
+    display: block;
+  }
+  .btn-ghost {
+    width: 100%; padding: 14px;
+    background: transparent;
+    border: 1px solid rgba(99,102,241,0.3);
+    border-radius: 18px; color: #6366f1;
+    font-size: 14px; font-weight: 600;
+  }
+
+  /* ── HEADER ── */
+  #header {
+    padding: 16px 20px 12px;
+    background: rgba(2,6,23,0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(51,65,85,0.3);
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .header-left { display: flex; align-items: center; gap: 10px; }
+  .header-logo {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: linear-gradient(135deg, #3b82f6, #6366f1);
+    display: flex; align-items: center; justify-content: center; font-size: 18px;
+  }
+  .header-title { font-size: 16px; font-weight: 800; color: white; letter-spacing: -0.01em; }
+  .header-sub { font-size: 10px; color: #475569; letter-spacing: 0.05em; }
+  .header-right { display: flex; gap: 8px; align-items: center; }
+  .badge-red {
+    background: rgba(239,68,68,0.15);
+    border: 1px solid rgba(239,68,68,0.3);
+    border-radius: 100px; padding: 4px 10px;
+    font-size: 11px; color: #ef4444; font-weight: 700;
+  }
+  .btn-home {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: rgba(30,41,59,0.8);
+    border: 1px solid rgba(51,65,85,0.4);
+    color: #64748b; font-size: 16px;
+  }
+
+  /* ── BOTTOM NAV ── */
+  #bottom-nav {
+    position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 100%; max-width: 480px;
+    background: rgba(2,6,23,0.95);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(51,65,85,0.3);
+    padding: 8px 16px 16px;
+    display: flex; justify-content: space-around;
+    z-index: 200;
+  }
+  .nav-btn {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    padding: 8px 16px; border-radius: 14px;
+    background: transparent;
+    border: 1px solid transparent;
+    transition: all 0.2s; position: relative;
+  }
+  .nav-btn.active {
+    background: rgba(99,102,241,0.15);
+    border-color: rgba(99,102,241,0.3);
+  }
+  .nav-btn .nav-icon { font-size: 18px; color: #475569; }
+  .nav-btn.active .nav-icon { color: #6366f1; }
+  .nav-btn .nav-label { font-size: 10px; font-weight: 600; color: #475569; letter-spacing: 0.05em; }
+  .nav-btn.active .nav-label { color: #6366f1; }
+  .nav-badge {
+    position: absolute; top: 2px; right: 6px;
+    width: 16px; height: 16px; border-radius: 50%;
+    background: #ef4444; font-size: 9px; font-weight: 800; color: white;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* ── CONTENT ── */
+  #content { padding-top: 20px; }
+
+  /* ── DASHBOARD ── */
+  .dashboard { padding: 0 16px 100px; }
+  .report-card {
+    background: linear-gradient(135deg, rgba(99,102,241,0.15), rgba(59,130,246,0.08));
+    border-radius: 18px; border: 1px solid rgba(99,102,241,0.2);
+    padding: 16px 20px; margin-bottom: 20px;
+  }
+  .report-card .rc-label { font-size: 11px; color: #475569; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 4px; }
+  .report-card .rc-title { font-size: 16px; font-weight: 800; color: #e2e8f0; }
+  .report-card .rc-sub { font-size: 12px; color: #64748b; margin-top: 2px; }
+  .progress-card {
+    background: linear-gradient(145deg, #1e293b, #0f172a);
+    border-radius: 18px; border: 1px solid rgba(51,65,85,0.5);
+    padding: 20px; margin-bottom: 20px;
+  }
+  .progress-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .progress-title { font-size: 14px; font-weight: 700; color: #e2e8f0; }
+  .progress-pct { font-size: 28px; font-weight: 900; color: #6366f1; }
+  .progress-track { background: rgba(51,65,85,0.5); border-radius: 100px; height: 8px; overflow: hidden; }
+  .progress-fill {
+    height: 100%; border-radius: 100px;
+    background: linear-gradient(90deg, #3b82f6, #6366f1, #8b5cf6);
+    transition: width 0.8s cubic-bezier(0.4,0,0.2,1);
+    box-shadow: 0 0 10px rgba(99,102,241,0.5);
+  }
+  .progress-sub { font-size: 12px; color: #475569; margin-top: 8px; }
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+  .stat-card {
+    background: linear-gradient(145deg, #1e293b, #0f172a);
+    border-radius: 16px; padding: 16px;
+  }
+  .stat-icon { font-size: 22px; }
+  .stat-value { font-size: 28px; font-weight: 900; line-height: 1; margin-top: 4px; }
+  .stat-label { font-size: 11px; color: #64748b; margin-top: 2px; text-transform: uppercase; letter-spacing: 0.08em; }
+  .error-rate-card {
+    border-radius: 16px; padding: 16px 20px; margin-bottom: 20px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .error-rate-card .er-label { font-size: 11px; color: #475569; text-transform: uppercase; letter-spacing: 0.1em; }
+  .error-rate-card .er-sub { font-size: 11px; color: #475569; margin-top: 2px; }
+  .error-rate-card .er-value { font-size: 36px; font-weight: 900; }
+  .corridor-card {
+    background: linear-gradient(145deg, #1e293b, #0f172a);
+    border-radius: 18px; border: 1px solid rgba(51,65,85,0.5);
+    padding: 20px; margin-bottom: 20px;
+  }
+  .corridor-title { font-size: 14px; font-weight: 700; color: #e2e8f0; margin-bottom: 16px; }
+  .corridor-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; }
+  .corridor-letter {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: linear-gradient(135deg, #3b82f6, #6366f1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 800; color: white; flex-shrink: 0;
+  }
+  .corridor-bar-wrap { flex: 1; }
+  .corridor-bar-info { display: flex; justify-content: space-between; margin-bottom: 4px; }
+  .corridor-bar-track { background: rgba(51,65,85,0.5); border-radius: 100px; height: 4px; overflow: hidden; }
+  .corridor-bar-fill { height: 100%; border-radius: 100px; }
+  .btn-start {
+    width: 100%; padding: 16px;
+    background: linear-gradient(135deg, #3b82f6, #6366f1);
+    border-radius: 16px; color: white;
+    font-size: 16px; font-weight: 800;
+    box-shadow: 0 4px 30px rgba(99,102,241,0.4);
+    letter-spacing: 0.02em;
+  }
+  .no-report {
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center; min-height: 60vh; gap: 20px;
+    text-align: center; padding: 24px;
+  }
+  .no-report-icon { font-size: 60px; }
+  .no-report-title { font-size: 22px; font-weight: 800; color: #e2e8f0; }
+  .no-report-sub { font-size: 14px; color: #475569; }
+  .btn-upload {
+    padding: 14px 28px;
+    background: linear-gradient(135deg, #3b82f6, #6366f1);
+    border-radius: 14px; color: white;
+    font-size: 15px; font-weight: 700;
+    box-shadow: 0 4px 20px rgba(99,102,241,0.4);
+  }
+
+  /* ── UPLOAD ── */
+  .upload-view { padding: 24px 16px; }
+  .upload-heading { margin-bottom: 24px; }
+  .upload-heading h2 { font-size: 22px; font-weight: 900; color: #e2e8f0; margin: 0 0 6px; }
+  .upload-heading p { font-size: 14px; color: #475569; margin: 0; }
+  .drop-zone {
+    border: 2px dashed rgba(99,102,241,0.3);
+    border-radius: 24px; padding: 48px 24px;
+    text-align: center;
+    background: rgba(15,23,42,0.4);
+    transition: all 0.3s; margin-bottom: 20px; cursor: pointer;
+  }
+  .drop-zone.drag-over { border-color: #6366f1; background: rgba(99,102,241,0.08); }
+  .drop-icon { font-size: 52px; margin-bottom: 16px; }
+  .drop-title { font-size: 16px; font-weight: 700; color: #e2e8f0; margin-bottom: 8px; }
+  .drop-sub { font-size: 13px; color: #475569; margin-bottom: 20px; }
+  .drop-btn {
+    display: inline-block; padding: 10px 20px;
+    background: linear-gradient(135deg, #3b82f6, #6366f1);
+    border-radius: 10px; font-size: 13px; font-weight: 700; color: white;
+  }
+  .loading-icon { font-size: 40px; margin-bottom: 16px; }
+  .loading-text { font-size: 15px; font-weight: 700; color: #e2e8f0; margin-bottom: 16px; }
+  .loading-track { background: rgba(51,65,85,0.5); border-radius: 100px; height: 6px; overflow: hidden; max-width: 200px; margin: 0 auto; }
+  .loading-fill { height: 100%; background: linear-gradient(90deg, #3b82f6, #6366f1); transition: width 0.3s; border-radius: 100px; }
+  .loading-pct { font-size: 12px; color: #475569; margin-top: 8px; }
+  .info-card {
+    background: linear-gradient(145deg, #1e293b, #0f172a);
+    border-radius: 18px; border: 1px solid rgba(51,65,85,0.5);
+    padding: 20px; margin-top: 20px;
+  }
+  .info-card-title { font-size: 13px; font-weight: 700; color: #94a3b8; margin-bottom: 12px; }
+  .info-card-body { font-size: 12px; color: #475569; margin-bottom: 16px; line-height: 1.6; }
+  .btn-demo {
+    width: 100%; padding: 12px;
+    background: linear-gradient(135deg, rgba(99,102,241,0.2), rgba(59,130,246,0.1));
+    border: 1px solid rgba(99,102,241,0.3);
+    border-radius: 12px; color: #6366f1;
+    font-size: 14px; font-weight: 700;
+  }
+  .format-code {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    color: #475569; line-height: 1.8;
+    background: rgba(15,23,42,0.6); border-radius: 10px; padding: 14px;
+    border: 1px solid rgba(51,65,85,0.3);
+  }
+  .format-code .fc-header { color: #6366f1; }
+  .format-code .fc-sep { color: #64748b; }
+
+  /* ── CONFERENCE ── */
+  .conference-view { padding: 0 16px; }
+  .conf-progress { margin-bottom: 16px; }
+  .conf-progress-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .conf-progress-label { font-size: 12px; color: #475569; }
+  .conf-progress-pct { font-size: 12px; font-weight: 700; color: #6366f1; }
+  .conf-progress-track { background: rgba(51,65,85,0.5); border-radius: 100px; height: 4px; overflow: hidden; }
+  .conf-progress-fill { height: 100%; background: linear-gradient(90deg, #3b82f6, #6366f1); transition: width 0.5s; border-radius: 100px; }
+  .filter-bar { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 12px; margin-bottom: 16px; scrollbar-width: none; }
+  .filter-bar::-webkit-scrollbar { display: none; }
+  .filter-btn {
+    padding: 6px 14px;
+    background: rgba(30,41,59,0.8);
+    border: 1px solid rgba(51,65,85,0.5);
+    border-radius: 100px; color: #64748b;
+    font-size: 12px; font-weight: 600;
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .filter-btn.active {
+    background: linear-gradient(135deg, #3b82f6, #6366f1);
+    border: none; color: white;
+  }
+  .card-area { position: relative; min-height: 620px; }
+  .done-screen { padding: 24px; text-align: center; }
+  .done-icon { font-size: 60px; margin-bottom: 16px; }
+  .done-title { font-size: 22px; font-weight: 800; color: #e2e8f0; margin-bottom: 8px; }
+  .done-sub { font-size: 14px; color: #475569; margin-bottom: 24px; }
+
+  /* ── SWIPE CARD ── */
+  .swipe-card {
+    position: absolute; width: 100%; max-width: 420px;
+    left: 50%; transform: translateX(-50%);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: grab; user-select: none; top: 0;
+  }
+  .swipe-card.dragging { transition: none; cursor: grabbing; }
+  .swipe-card.anim-right { transform: translateX(calc(-50% + 500px)) rotate(20deg) !important; }
+  .swipe-card.anim-left  { transform: translateX(calc(-50% - 500px)) rotate(-20deg) !important; }
+  .drag-indicator {
+    position: absolute; top: 20px; z-index: 10;
+    border-radius: 12px; padding: 8px 16px;
+    font-size: 14px; font-weight: 800; color: white;
+    pointer-events: none; opacity: 0; letter-spacing: 0.1em;
+  }
+  .drag-confirm {
+    left: 20px;
+    background: linear-gradient(135deg, #10b981, #059669);
+    box-shadow: 0 4px 20px rgba(16,185,129,0.4);
+    transform: rotate(-15deg);
+  }
+  .drag-diverge {
+    right: 20px;
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    box-shadow: 0 4px 20px rgba(239,68,68,0.4);
+    transform: rotate(15deg);
+  }
+  .card-body {
+    background: linear-gradient(145deg, #1e293b, #0f172a);
+    border-radius: 28px; border: 1px solid rgba(99,102,241,0.2);
+    box-shadow: 0 25px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(99,102,241,0.1), inset 0 1px 0 rgba(255,255,255,0.05);
+    overflow: hidden;
+  }
+  .card-header {
+    background: linear-gradient(135deg, #3b82f6 0%, #6366f1 50%, #8b5cf6 100%);
+    padding: 20px 24px; position: relative; overflow: hidden;
+  }
+  .card-header-deco1 {
+    position: absolute; top: -20px; right: -20px;
+    width: 100px; height: 100px; border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+  }
+  .card-header-deco2 {
+    position: absolute; bottom: -30px; left: 40px;
+    width: 80px; height: 80px; border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+  .card-header-top { display: flex; justify-content: space-between; align-items: flex-start; position: relative; }
+  .card-local-label { font-size: 11px; color: rgba(255,255,255,0.6); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 4px; }
+  .card-local-value { font-size: 42px; font-weight: 900; color: white; letter-spacing: -0.02em; line-height: 1; }
+  .card-counter {
+    background: rgba(255,255,255,0.15); border-radius: 12px; padding: 6px 12px;
+    font-size: 12px; color: white; font-weight: 600; backdrop-filter: blur(10px);
+  }
+  .card-chips { margin-top: 12px; display: flex; gap: 8px; }
+  .card-chip { background: rgba(255,255,255,0.15); border-radius: 8px; padding: 4px 10px; backdrop-filter: blur(10px); }
+  .card-chip-label { font-size: 9px; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 0.1em; }
+  .card-chip-value { font-size: 16px; font-weight: 800; color: white; }
+  .card-content { padding: 20px 24px; }
+  .field-label { font-size: 10px; color: #475569; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 6px; }
+  .field-value { font-size: 15px; font-weight: 600; color: #e2e8f0; line-height: 1.5; }
+  .field-mono { font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700; color: #94a3b8; letter-spacing: 0.05em; }
+  .card-ids {
+    display: flex; gap: 16px; padding: 14px 16px;
+    background: rgba(99,102,241,0.08); border-radius: 14px; border: 1px solid rgba(99,102,241,0.15);
+    margin-bottom: 20px;
+  }
+  .card-ids-divider { width: 1px; background: rgba(99,102,241,0.2); }
+  .card-id-label { font-size: 10px; color: #475569; text-transform: uppercase; letter-spacing: 0.12em; }
+  .card-id-value-purple { font-size: 22px; font-weight: 800; color: #6366f1; }
+  .card-id-value-blue { font-size: 22px; font-weight: 800; color: #3b82f6; }
+  .mini-map-wrap {
+    padding: 14px 16px; background: rgba(15,23,42,0.6);
+    border-radius: 14px; border: 1px solid rgba(51,65,85,0.5); margin-bottom: 20px;
+  }
+  .mini-map-label { font-size: 10px; color: #64748b; margin-bottom: 6px; letter-spacing: 0.1em; text-transform: uppercase; font-family: 'JetBrains Mono', monospace; }
+  .mini-map-grid { display: flex; gap: 3px; }
+  .mini-map-col { display: flex; flex-direction: column; gap: 3px; }
+  .mini-map-cell {
+    width: 28px; height: 20px; border-radius: 4px;
+    background: rgba(100,116,139,0.15); border: 1px solid rgba(100,116,139,0.2);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .mini-map-cell.active {
+    background: linear-gradient(135deg, #3b82f6, #6366f1);
+    border: 1.5px solid #6366f1; box-shadow: 0 0 10px rgba(99,102,241,0.5);
+  }
+  .mini-map-dot { width: 6px; height: 6px; border-radius: 50%; background: white; box-shadow: 0 0 4px white; }
+  .mini-map-loc { margin-top: 8px; font-size: 11px; font-weight: 700; color: #6366f1; letter-spacing: 0.05em; font-family: 'JetBrains Mono', monospace; }
+  .card-actions { display: flex; gap: 12px; }
+  .btn-diverge-trigger {
+    flex: 1; padding: 14px;
+    background: linear-gradient(135deg, rgba(239,68,68,0.15), rgba(239,68,68,0.05));
+    border: 1px solid rgba(239,68,68,0.3); border-radius: 14px;
+    color: #ef4444; font-size: 14px; font-weight: 700;
+  }
+  .btn-confirm-trigger {
+    flex: 1; padding: 14px;
+    background: linear-gradient(135deg, #10b981, #059669);
+    border-radius: 14px; color: white;
+    font-size: 14px; font-weight: 700;
+    box-shadow: 0 4px 20px rgba(16,185,129,0.3);
+  }
+  .swipe-hint { text-align: center; margin-top: 12px; font-size: 11px; color: #334155; letter-spacing: 0.08em; }
+  .diverge-form {
+    background: rgba(239,68,68,0.08); border-radius: 14px;
+    border: 1px solid rgba(239,68,68,0.2); padding: 16px; margin-bottom: 16px;
+  }
+  .diverge-form-title { font-size: 13px; font-weight: 700; color: #ef4444; margin-bottom: 12px; }
+  .form-label { font-size: 11px; color: #94a3b8; margin-bottom: 4px; }
+  .form-input {
+    width: 100%; padding: 8px 12px;
+    background: rgba(15,23,42,0.8);
+    border: 1px solid rgba(239,68,68,0.3);
+    border-radius: 8px; color: white; font-size: 14px;
+    outline: none; font-family: 'JetBrains Mono', monospace;
+  }
+  .form-textarea {
+    width: 100%; padding: 8px 12px;
+    background: rgba(15,23,42,0.8);
+    border: 1px solid rgba(239,68,68,0.3);
+    border-radius: 8px; color: white; font-size: 13px;
+    outline: none;
+  }
+  .diverge-form-actions { display: flex; gap: 8px; }
+  .btn-cancel {
+    flex: 1; padding: 10px; border-radius: 10px;
+    border: 1px solid rgba(100,116,139,0.3);
+    background: transparent; color: #94a3b8;
+    font-size: 13px; font-weight: 600;
+  }
+  .btn-save-diverge {
+    flex: 2; padding: 10px; border-radius: 10px;
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: white; font-size: 13px; font-weight: 700;
+  }
+  .btn-save-diverge:disabled { background: rgba(239,68,68,0.3); cursor: not-allowed; }
+
+  /* ── DIVERGENCES VIEW ── */
+  .divergences-view { padding: 0 16px 100px; }
+  .div-heading { margin-bottom: 20px; }
+  .div-heading h2 { font-size: 22px; font-weight: 900; color: #e2e8f0; margin: 0 0 4px; }
+  .div-heading p { font-size: 14px; color: #475569; margin: 0; }
+  .div-card {
+    background: linear-gradient(145deg, #1e293b, #0f172a);
+    border-radius: 18px; border: 1px solid rgba(239,68,68,0.2);
+    padding: 20px; margin-bottom: 12px;
+    box-shadow: 0 4px 20px rgba(239,68,68,0.05);
+  }
+  .div-card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+  .div-badge {
+    background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.3);
+    border-radius: 8px; padding: 4px 10px;
+    font-size: 11px; color: #ef4444; font-weight: 700;
+  }
+  .div-time { font-size: 11px; color: #475569; }
+  .div-locations { display: flex; gap: 12px; margin-bottom: 10px; align-items: center; }
+  .div-loc-expected { font-size: 20px; font-weight: 800; color: #94a3b8; font-family: 'JetBrains Mono', monospace; text-decoration: line-through; }
+  .div-arrow { font-size: 20px; color: #475569; }
+  .div-loc-real { font-size: 20px; font-weight: 800; color: #ef4444; font-family: 'JetBrains Mono', monospace; }
+  .div-obs {
+    padding: 10px 14px; background: rgba(15,23,42,0.6); border-radius: 10px;
+    border: 1px solid rgba(51,65,85,0.3);
+    font-size: 13px; color: #94a3b8; line-height: 1.5;
+  }
+  .div-meta { display: flex; gap: 8px; margin-top: 10px; }
+  .div-meta-item { flex: 1; padding: 6px 10px; background: rgba(51,65,85,0.2); border-radius: 8px; }
+  .div-meta-label { font-size: 9px; color: #475569; text-transform: uppercase; }
+  .div-meta-value { font-size: 12px; font-weight: 700; color: #94a3b8; font-family: 'JetBrains Mono', monospace; }
+  .btn-export {
+    width: 100%; padding: 14px;
+    background: linear-gradient(135deg, rgba(16,185,129,0.15), rgba(16,185,129,0.05));
+    border: 1px solid rgba(16,185,129,0.3); border-radius: 14px;
+    color: #10b981; font-size: 14px; font-weight: 700; margin-top: 8px;
+  }
+  .empty-div { padding: 24px; text-align: center; }
+  .empty-div-icon { font-size: 48px; margin-bottom: 12px; }
+  .empty-div-title { font-size: 18px; font-weight: 700; color: #e2e8f0; margin-bottom: 6px; }
+  .empty-div-sub { font-size: 13px; color: #475569; }
+
+  /* stack cards */
+  .stack-card-wrap {
+    position: absolute; width: 100%; max-width: 420px; left: 50%;
+  }
+  .stack-card-dummy {
+    background: linear-gradient(145deg, #1e293b, #0f172a);
+    border-radius: 28px; border: 1px solid rgba(99,102,241,0.1);
+    height: 80px; opacity: 0.5;
+  }
+</style>
+</head>
+<body>
+
+<!-- LANDING (shown first) -->
+<div id="landing">
+  <div class="landing-bg1"></div>
+  <div class="landing-bg2"></div>
+  <div class="landing-grid"></div>
+  <div class="landing-inner">
+    <div class="landing-logo">📦</div>
+    <div class="landing-title">Pallet<span>Check</span></div>
+    <div class="landing-sub">Conferência de Estoque · Saldo de Armazenagem</div>
+    <div class="landing-features">
+      <div class="landing-feature"><span>📄</span><span>Upload de relatório PDF</span></div>
+      <div class="landing-feature"><span>↔️</span><span>Swipe para conferir pallets</span></div>
+      <div class="landing-feature"><span>⚠️</span><span>Registro de divergências</span></div>
+      <div class="landing-feature"><span>📊</span><span>Dashboard em tempo real</span></div>
+    </div>
+    <button class="btn-primary" onclick="goTo('upload')">Começar Conferência →</button>
+    <button class="btn-ghost" onclick="loadDemo()">Ver Demo (15 pallets)</button>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app" style="display:none;">
+  <!-- Header -->
+  <div id="header">
+    <div class="header-left">
+      <div class="header-logo">📦</div>
+      <div>
+        <div class="header-title">PalletCheck</div>
+        <div class="header-sub" id="header-sub"></div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="badge-red" id="diverge-badge" style="display:none;"></div>
+      <button class="btn-home" onclick="goTo('landing')">⌂</button>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div id="content"></div>
+
+  <!-- Bottom Nav -->
+  <div id="bottom-nav">
+    <button class="nav-btn" data-view="dashboard" onclick="goTo('dashboard')">
+      <div class="nav-icon">◉</div>
+      <div class="nav-label">Dashboard</div>
+    </button>
+    <button class="nav-btn" data-view="upload" onclick="goTo('upload')">
+      <div class="nav-icon">↑</div>
+      <div class="nav-label">Upload</div>
+    </button>
+    <button class="nav-btn" data-view="conference" onclick="goTo('conference')">
+      <div class="nav-icon">⊞</div>
+      <div class="nav-label">Conferir</div>
+    </button>
+    <button class="nav-btn" data-view="divergences" onclick="goTo('divergences')" style="position:relative;">
+      <div class="nav-icon">⚠</div>
+      <div class="nav-label">Divergências</div>
+      <div class="nav-badge" id="nav-div-badge" style="display:none;"></div>
+    </button>
+  </div>
+</div>
+
+<script>
+// ─── DATA ────────────────────────────────────────────────────────────────────
+const MOCK_REPORT = {
+  id: "REL-2024-001",
+  filial: "CD São Paulo - Filial 01",
+  emitidoPor: "João Silva",
+  dataHora: "27/05/2024 08:30",
+  pallets: [
+    { id: "3864", local: "A201", corredor: "A", coluna: "2", posicao: "01", codigo: "11018409100", produto: "MB SUBMERÍVEL P/ESGOTO 1/2CV 220V", quantidade: 40 },
+    { id: "3865", local: "A202", corredor: "A", coluna: "2", posicao: "02", codigo: "11018409101", produto: "BOMBA D'ÁGUA CENTRÍFUGA 1CV", quantidade: 12 },
+    { id: "3866", local: "B308", corredor: "B", coluna: "3", posicao: "08", codigo: "22045102300", produto: "MOTOR ELÉTRICO TRIFÁSICO 5CV", quantidade: 8 },
+    { id: "3867", local: "B310", corredor: "B", coluna: "3", posicao: "10", codigo: "22045102301", produto: "MOTOR ELÉTRICO MONOFÁSICO 2CV", quantidade: 25 },
+    { id: "3868", local: "C402", corredor: "C", coluna: "4", posicao: "02", codigo: "33091503200", produto: "INVERSOR DE FREQUÊNCIA 5A 220V", quantidade: 6 },
+    { id: "3869", local: "C405", corredor: "C", coluna: "4", posicao: "05", codigo: "33091503201", produto: "SOFT STARTER 30A TRIFÁSICO", quantidade: 3 },
+    { id: "3870", local: "D112", corredor: "D", coluna: "1", posicao: "12", codigo: "44120804100", produto: "CABO ELÉTRICO PP 3X2.5MM 100M", quantidade: 20 },
+    { id: "3871", local: "D115", corredor: "D", coluna: "1", posicao: "15", codigo: "44120804101", produto: "CABO ELÉTRICO FLEXÍVEL 4MM 50M", quantidade: 35 },
+    { id: "3872", local: "H310", corredor: "H", coluna: "3", posicao: "10", codigo: "55087201500", produto: "DISJUNTOR TRIFÁSICO 100A CURVA C", quantidade: 50 },
+    { id: "3873", local: "H312", corredor: "H", coluna: "3", posicao: "12", codigo: "55087201501", produto: "DISJUNTOR BIPOLAR 40A CURVA B", quantidade: 80 },
+    { id: "3874", local: "E201", corredor: "E", coluna: "2", posicao: "01", codigo: "66034502800", produto: "QUADRO ELÉTRICO DE DISTRIBUIÇÃO 12 CKT", quantidade: 15 },
+    { id: "3875", local: "E204", corredor: "E", coluna: "2", posicao: "04", codigo: "66034502801", produto: "PAINEL DE COMANDO MOTOR IP55", quantidade: 7 },
+    { id: "3876", local: "F108", corredor: "F", coluna: "1", posicao: "08", codigo: "77056903200", produto: "CONECTOR TERMINAL ILHÓS 6MM2 AMARELO", quantidade: 500 },
+    { id: "3877", local: "G220", corredor: "G", coluna: "2", posicao: "20", codigo: "88072104500", produto: "RELÉ TEMPORIZADOR DIGITAL 220V", quantidade: 18 },
+    { id: "3878", local: "A301", corredor: "A", coluna: "3", posicao: "01", codigo: "99018904800", produto: "SENSOR INDUTIVO M12 NPN NA 2M", quantidade: 44 },
+  ],
+};
+
+// ─── STATE ───────────────────────────────────────────────────────────────────
+let state = {
+  view: null,
+  report: null,
+  conference: { confirmed: [], divergences: [] },
+  confFilter: "ALL",
+  confCurrentIdx: 0,
+};
+
+// ─── NAVIGATION ───────────────────────────────────────────────────────────────
+function goTo(view) {
+  if (view === 'landing') {
+    document.getElementById('landing').style.display = 'flex';
+    document.getElementById('app').style.display = 'none';
+    return;
+  }
+  document.getElementById('landing').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+  state.view = view;
+  updateNav();
+  updateHeader();
+  render();
+}
+
+function updateNav() {
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.view === state.view);
+  });
+  const divBadge = document.getElementById('nav-div-badge');
+  const cnt = state.conference.divergences.length;
+  divBadge.style.display = cnt > 0 ? 'flex' : 'none';
+  divBadge.textContent = cnt;
+}
+
+function updateHeader() {
+  const sub = document.getElementById('header-sub');
+  const badge = document.getElementById('diverge-badge');
+  if (state.report) {
+    const total = state.report.pallets.length;
+    const done = state.conference.confirmed.length + state.conference.divergences.length;
+    sub.textContent = `${done}/${total} verificados`;
+  } else {
+    sub.textContent = '';
+  }
+  const dCnt = state.conference.divergences.length;
+  badge.style.display = dCnt > 0 ? 'flex' : 'none';
+  badge.textContent = `⚠️ ${dCnt}`;
+}
+
+// ─── RENDER ───────────────────────────────────────────────────────────────────
+function render() {
+  const content = document.getElementById('content');
+  switch (state.view) {
+    case 'dashboard':    content.innerHTML = renderDashboard(); break;
+    case 'upload':       content.innerHTML = renderUpload(); break;
+    case 'conference':   content.innerHTML = renderConference(); attachConferenceEvents(); break;
+    case 'divergences':  content.innerHTML = renderDivergences(); break;
+    default: content.innerHTML = '';
+  }
+}
+
+// ─── DASHBOARD ───────────────────────────────────────────────────────────────
+function renderDashboard() {
+  const { report, conference } = state;
+  if (!report) {
+    return `<div class="no-report">
+      <div class="no-report-icon">📦</div>
+      <div class="no-report-title">Nenhum relatório carregado</div>
+      <div class="no-report-sub">Faça upload de um relatório PDF para começar</div>
+      <button class="btn-upload" onclick="goTo('upload')">↑ Carregar Relatório</button>
+    </div>`;
+  }
+
+  const total = report.pallets.length;
+  const conferidos = conference.confirmed.length;
+  const divergentes = conference.divergences.length;
+  const pendentes = total - conferidos - divergentes;
+  const progresso = Math.round(((conferidos + divergentes) / total) * 100);
+  const taxaErro = conferidos + divergentes > 0
+    ? Math.round((divergentes / (conferidos + divergentes)) * 100) : 0;
+
+  const byCorridor = {};
+  report.pallets.forEach(p => { byCorridor[p.corredor] = (byCorridor[p.corredor] || 0) + 1; });
+  const divergByCorridor = {};
+  conference.divergences.forEach(d => { divergByCorridor[d.pallet.corredor] = (divergByCorridor[d.pallet.corredor] || 0) + 1; });
+  const corridorRanking = Object.entries(byCorridor)
+    .map(([c, t]) => ({ corredor: c, total: t, divergencias: divergByCorridor[c] || 0 }))
+    .sort((a, b) => b.divergencias - a.divergencias);
+
+  const stats = [
+    { label: "Total Pallets", value: total, color: "#6366f1", icon: "📦" },
+    { label: "Conferidos", value: conferidos, color: "#10b981", icon: "✅" },
+    { label: "Divergências", value: divergentes, color: "#ef4444", icon: "⚠️" },
+    { label: "Pendentes", value: pendentes, color: "#f59e0b", icon: "⏳" },
+  ];
+
+  const corridorRows = corridorRanking.map((c, i) => `
+    <div class="corridor-row" style="border-bottom:${i < corridorRanking.length-1 ? '1px solid rgba(51,65,85,0.3)' : 'none'}">
+      <div class="corridor-letter">${c.corredor}</div>
+      <div class="corridor-bar-wrap">
+        <div class="corridor-bar-info">
+          <span style="font-size:13px;color:#94a3b8">${c.total} pallets</span>
+          ${c.divergencias > 0 ? `<span style="font-size:12px;color:#ef4444;font-weight:600">${c.divergencias} divergência${c.divergencias > 1 ? 's' : ''}</span>` : ''}
+        </div>
+        <div class="corridor-bar-track">
+          <div class="corridor-bar-fill" style="width:${Math.round((c.divergencias/c.total)*100)||5}%;background:${c.divergencias > 0 ? 'linear-gradient(90deg,#ef4444,#f97316)' : 'linear-gradient(90deg,#10b981,#3b82f6)'}"></div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  const errColor = taxaErro > 10 ? '#ef4444' : '#10b981';
+  const errBg = taxaErro > 10
+    ? 'linear-gradient(135deg,rgba(239,68,68,0.1),rgba(239,68,68,0.05))'
+    : 'linear-gradient(135deg,rgba(16,185,129,0.1),rgba(16,185,129,0.05))';
+  const errBorder = taxaErro > 10 ? 'rgba(239,68,68,0.2)' : 'rgba(16,185,129,0.2)';
+
+  return `<div class="dashboard">
+    <div class="report-card">
+      <div class="rc-label">Relatório Ativo</div>
+      <div class="rc-title">${report.filial}</div>
+      <div class="rc-sub">Emitido por ${report.emitidoPor} · ${report.dataHora}</div>
+    </div>
+    <div class="progress-card">
+      <div class="progress-header">
+        <div class="progress-title">Progresso da Conferência</div>
+        <div class="progress-pct">${progresso}%</div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" style="width:${progresso}%"></div></div>
+      <div class="progress-sub">${conferidos + divergentes} de ${total} pallets verificados</div>
+    </div>
+    <div class="stats-grid">
+      ${stats.map(s => `
+        <div class="stat-card" style="border:1px solid ${s.color}22">
+          <div class="stat-icon">${s.icon}</div>
+          <div class="stat-value" style="color:${s.color}">${s.value}</div>
+          <div class="stat-label">${s.label}</div>
+        </div>
+      `).join('')}
+    </div>
+    <div class="error-rate-card" style="background:${errBg};border:1px solid ${errBorder}">
+      <div>
+        <div class="er-label">Taxa de Erro</div>
+        <div class="er-sub">Dos conferidos até agora</div>
+      </div>
+      <div class="er-value" style="color:${errColor}">${taxaErro}%</div>
+    </div>
+    <div class="corridor-card">
+      <div class="corridor-title">🏆 Ranking por Corredor</div>
+      ${corridorRows}
+    </div>
+    ${pendentes > 0 ? `
+      <button class="btn-start" onclick="goTo('conference')">
+        ${conferidos + divergentes === 0 ? '▶ Iniciar Conferência' : '▶ Continuar Conferência'}
+        <span style="opacity:0.7;margin-left:8px;font-size:13px">(${pendentes} pendentes)</span>
+      </button>` : ''}
+  </div>`;
+}
+
+// ─── UPLOAD ──────────────────────────────────────────────────────────────────
+function renderUpload() {
+  return `<div class="upload-view">
+    <div class="upload-heading">
+      <h2>Importar Relatório</h2>
+      <p>Upload do PDF de saldo de armazenagem</p>
+    </div>
+    <div class="drop-zone" id="drop-zone" onclick="startSimulatedLoad()" ondragover="event.preventDefault();this.classList.add('drag-over')" ondragleave="this.classList.remove('drag-over')" ondrop="event.preventDefault();this.classList.remove('drag-over');startSimulatedLoad()">
+      <div id="drop-content">
+        <div class="drop-icon">📄</div>
+        <div class="drop-title">Arraste o PDF aqui</div>
+        <div class="drop-sub">ou clique para selecionar</div>
+        <div class="drop-btn">Selecionar Arquivo</div>
+      </div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-title">🎯 Demonstração</div>
+      <div class="info-card-body">Carregue um relatório de demonstração com 15 pallets nos corredores A, B, C, D, E, F, G e H para explorar o sistema.</div>
+      <button class="btn-demo" onclick="startSimulatedLoad()">Carregar Demo (15 pallets)</button>
+    </div>
+    <div class="info-card">
+      <div class="info-card-title">📋 Formato Esperado</div>
+      <div class="format-code">
+        <div class="fc-header">LOCAL | ID | CÓDIGO | PRODUTO | QTD</div>
+        <div class="fc-sep">─────────────────────────────────</div>
+        <div>A201 | 3864 | 11018 | MB SUBMERSÍVEL... | 40</div>
+        <div>B308 | 3865 | 22045 | MOTOR ELÉTRICO... | 8</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function startSimulatedLoad() {
+  const dropContent = document.getElementById('drop-content');
+  if (!dropContent) return;
+  dropContent.innerHTML = `
+    <div class="loading-icon">⚙️</div>
+    <div class="loading-text">Processando PDF...</div>
+    <div class="loading-track"><div class="loading-fill" id="loading-fill" style="width:0%"></div></div>
+    <div class="loading-pct" id="loading-pct">0%</div>
+  `;
+  // Hide demo button
+  const infoCard = document.querySelector('.info-card');
+  if (infoCard) infoCard.style.display = 'none';
+
+  let p = 0;
+  const iv = setInterval(() => {
+    p += Math.random() * 15;
+    const clamped = Math.min(p, 95);
+    const fill = document.getElementById('loading-fill');
+    const pct = document.getElementById('loading-pct');
+    if (fill) fill.style.width = clamped + '%';
+    if (pct) pct.textContent = Math.round(clamped) + '%';
+    if (p >= 95) {
+      clearInterval(iv);
+      setTimeout(() => {
+        if (fill) fill.style.width = '100%';
+        if (pct) pct.textContent = '100%';
+        setTimeout(() => loadDemo(), 500);
+      }, 300);
+    }
+  }, 150);
+}
+
+function loadDemo() {
+  state.report = MOCK_REPORT;
+  state.conference = { confirmed: [], divergences: [] };
+  state.confFilter = "ALL";
+  state.confCurrentIdx = 0;
+  goTo('dashboard');
+}
+
+// ─── MINI MAP ─────────────────────────────────────────────────────────────────
+function renderMiniMap(pallet) {
+  const cols = 5, rows = 4;
+  const targetCol = parseInt(pallet.coluna) - 1;
+  const targetRow = parseInt(pallet.posicao) % rows;
+  let html = `<div class="mini-map-label">Corredor ${pallet.corredor} · Col ${pallet.coluna} · Pos ${pallet.posicao}</div><div class="mini-map-grid">`;
+  for (let c = 0; c < cols; c++) {
+    html += '<div class="mini-map-col">';
+    for (let r = 0; r < rows; r++) {
+      const active = c === targetCol && r === targetRow;
+      html += `<div class="mini-map-cell ${active ? 'active' : ''}">${active ? '<div class="mini-map-dot"></div>' : ''}</div>`;
+    }
+    html += '</div>';
+  }
+  html += `</div><div class="mini-map-loc">📍 ${pallet.local}</div>`;
+  return html;
+}
+
+// ─── CONFERENCE ───────────────────────────────────────────────────────────────
+function getPendingPallets(filter) {
+  const { report, conference } = state;
+  if (!report) return [];
+  const pending = report.pallets.filter(p =>
+    !conference.confirmed.find(c => c.id === p.id) &&
+    !conference.divergences.find(d => d.pallet.id === p.id)
+  );
+  return filter === "ALL" ? pending : pending.filter(p => p.corredor === filter);
+}
+
+function renderConference() {
+  const { report, conference, confFilter } = state;
+  if (!report) {
+    return `<div style="padding:24px;text-align:center">
+      <div style="font-size:13px;color:#475569;margin-bottom:16px">Nenhum relatório carregado</div>
+      <button onclick="goTo('upload')" style="padding:12px 24px;background:linear-gradient(135deg,#3b82f6,#6366f1);border:none;border-radius:12px;color:white;font-size:14px;font-weight:700;cursor:pointer">Fazer Upload</button>
+    </div>`;
+  }
+
+  const total = report.pallets.length;
+  const done = conference.confirmed.length + conference.divergences.length;
+  const progresso = Math.round((done / total) * 100);
+
+  const pending = getPendingPallets(confFilter);
+  const currentIdx = Math.min(state.confCurrentIdx, Math.max(0, pending.length - 1));
+
+  const corridors = ["ALL", ...[...new Set(report.pallets.map(p => p.corredor))].sort()];
+
+  const filterBtns = corridors.map(c => {
+    const count = c === "ALL" ? getPendingPallets("ALL").length : getPendingPallets(c).length;
+    return `<button class="filter-btn ${confFilter === c ? 'active' : ''}" onclick="setConfFilter('${c}')">${c === "ALL" ? "Todos" : "Corr. "+c} (${count})</button>`;
+  }).join('');
+
+  if (pending.length === 0) {
+    return `<div class="done-screen">
+      <div class="done-icon">🎉</div>
+      <div class="done-title">${confFilter === "ALL" ? "Conferência Concluída!" : `Corredor ${confFilter} Concluído!`}</div>
+      <div class="done-sub">Todos os pallets ${confFilter !== "ALL" ? "deste corredor" : ""} foram verificados</div>
+      <button onclick="goTo('dashboard')" style="padding:14px 28px;background:linear-gradient(135deg,#3b82f6,#6366f1);border:none;border-radius:14px;color:white;font-size:15px;font-weight:700;cursor:pointer">Ver Dashboard</button>
+    </div>`;
+  }
+
+  const current = pending[currentIdx];
+  const stackCards = pending.slice(currentIdx, currentIdx + 3).reverse().map((p, i) => {
+    const realIdx = pending.slice(currentIdx, currentIdx + 3).length - 1 - i;
+    if (realIdx === 0) {
+      return renderSwipeCard(current, done + currentIdx, total);
+    }
+    return `<div class="stack-card-wrap" style="transform:translateX(-50%) scale(${0.92 - realIdx*0.04}) translateY(${realIdx*12}px);z-index:${-realIdx};top:0;">
+      <div class="stack-card-dummy"></div>
+    </div>`;
+  }).join('');
+
+  return `<div class="conference-view">
+    <div class="conf-progress">
+      <div class="conf-progress-header">
+        <span class="conf-progress-label">Progresso geral</span>
+        <span class="conf-progress-pct">${progresso}%</span>
+      </div>
+      <div class="conf-progress-track"><div class="conf-progress-fill" style="width:${progresso}%"></div></div>
+    </div>
+    <div class="filter-bar">${filterBtns}</div>
+    <div class="card-area" id="card-area">${stackCards}</div>
+  </div>`;
+}
+
+function renderSwipeCard(pallet, index, total) {
+  return `<div class="swipe-card" id="swipe-card" data-pallet-id="${pallet.id}">
+    <div class="drag-indicator drag-confirm" id="drag-confirm">✅ CONFERE</div>
+    <div class="drag-indicator drag-diverge" id="drag-diverge">❌ DIVERGE</div>
+    <div class="card-body" id="card-body">
+      <div class="card-header">
+        <div class="card-header-deco1"></div>
+        <div class="card-header-deco2"></div>
+        <div class="card-header-top">
+          <div>
+            <div class="card-local-label">Localização Esperada</div>
+            <div class="card-local-value">${pallet.local}</div>
+          </div>
+          <div class="card-counter">${index + 1}/${total}</div>
+        </div>
+        <div class="card-chips">
+          <div class="card-chip"><div class="card-chip-label">Corredor</div><div class="card-chip-value">${pallet.corredor}</div></div>
+          <div class="card-chip"><div class="card-chip-label">Coluna</div><div class="card-chip-value">${pallet.coluna}</div></div>
+          <div class="card-chip"><div class="card-chip-label">Posição</div><div class="card-chip-value">${pallet.posicao}</div></div>
+        </div>
+      </div>
+      <div class="card-content">
+        <div style="margin-bottom:20px">
+          <div class="field-label">Código do Produto</div>
+          <div class="field-mono">${pallet.codigo}</div>
+        </div>
+        <div style="margin-bottom:20px">
+          <div class="field-label">Descrição do Produto</div>
+          <div class="field-value">${pallet.produto}</div>
+        </div>
+        <div class="card-ids">
+          <div>
+            <div class="card-id-label">ID Interno</div>
+            <div class="card-id-value-purple">#${pallet.id}</div>
+          </div>
+          <div class="card-ids-divider"></div>
+          <div>
+            <div class="card-id-label">Quantidade</div>
+            <div class="card-id-value-blue">${pallet.quantidade} un</div>
+          </div>
+        </div>
+        <div class="mini-map-wrap">${renderMiniMap(pallet)}</div>
+        <div id="card-actions">
+          <div class="card-actions">
+            <button class="btn-diverge-trigger" onclick="showDivergeForm()">❌ Não Confere</button>
+            <button class="btn-confirm-trigger" onclick="confirmPallet('${pallet.id}')">✅ Confere</button>
+          </div>
+        </div>
+        <div class="swipe-hint" id="swipe-hint">← arraste para divergir · arraste para confirmar →</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function attachConferenceEvents() {
+  const card = document.getElementById('swipe-card');
+  if (!card) return;
+
+  let dragX = 0, startX = 0, dragging = false;
+  const THRESHOLD = 100;
+  const palletId = card.dataset.palletId;
+
+  function updateCardStyle() {
+    const rotation = dragging ? dragX * 0.08 : 0;
+    card.style.transform = `translateX(calc(-50% + ${dragX}px)) rotate(${rotation}deg)`;
+    const confirmOpacity = Math.min(1, Math.max(0, (dragX - 30) / 80));
+    const divergeOpacity = Math.min(1, Math.max(0, (-dragX - 30) / 80));
+    document.getElementById('drag-confirm').style.opacity = confirmOpacity;
+    document.getElementById('drag-diverge').style.opacity = divergeOpacity;
+  }
+
+  function onStart(clientX) {
+    if (document.getElementById('diverge-form')) return;
+    dragging = true; startX = clientX;
+    card.classList.add('dragging');
+  }
+  function onMove(clientX) {
+    if (!dragging) return;
+    dragX = clientX - startX;
+    updateCardStyle();
+  }
+  function onEnd() {
+    if (!dragging) return;
+    dragging = false;
+    card.classList.remove('dragging');
+    if (dragX > THRESHOLD) {
+      animateOut('right', () => confirmPallet(palletId));
+    } else if (dragX < -THRESHOLD) {
+      dragX = 0; updateCardStyle();
+      showDivergeForm();
+    } else {
+      dragX = 0;
+      card.style.transform = 'translateX(-50%)';
+      document.getElementById('drag-confirm').style.opacity = 0;
+      document.getElementById('drag-diverge').style.opacity = 0;
+    }
+  }
+
+  card.addEventListener('mousedown', e => onStart(e.clientX));
+  document.addEventListener('mousemove', e => onMove(e.clientX));
+  document.addEventListener('mouseup', onEnd);
+  card.addEventListener('touchstart', e => onStart(e.touches[0].clientX), {passive:true});
+  card.addEventListener('touchmove', e => onMove(e.touches[0].clientX), {passive:true});
+  card.addEventListener('touchend', onEnd);
+}
+
+function animateOut(direction, callback) {
+  const card = document.getElementById('swipe-card');
+  if (!card) return;
+  card.style.transition = 'transform 0.4s ease';
+  card.style.transform = direction === 'right'
+    ? 'translateX(calc(-50% + 500px)) rotate(20deg)'
+    : 'translateX(calc(-50% - 500px)) rotate(-20deg)';
+  setTimeout(callback, 400);
+}
+
+function confirmPallet(palletId) {
+  const pallet = state.report.pallets.find(p => p.id === palletId);
+  if (!pallet) return;
+  state.conference.confirmed.push(pallet);
+  advanceConference();
+}
+
+function advanceConference() {
+  const pending = getPendingPallets(state.confFilter);
+  if (state.confCurrentIdx >= pending.length) {
+    state.confCurrentIdx = Math.max(0, pending.length - 1);
+  }
+  updateHeader();
+  updateNav();
+  goTo('conference');
+}
+
+function setConfFilter(filter) {
+  state.confFilter = filter;
+  state.confCurrentIdx = 0;
+  render();
+}
+
+function showDivergeForm() {
+  const actionsEl = document.getElementById('card-actions');
+  const hintEl = document.getElementById('swipe-hint');
+  if (!actionsEl) return;
+  if (hintEl) hintEl.style.display = 'none';
+  actionsEl.innerHTML = `
+    <div class="diverge-form" id="diverge-form">
+      <div class="diverge-form-title">⚠️ Registrar Divergência</div>
+      <div style="margin-bottom:10px">
+        <div class="form-label">Local Correto *</div>
+        <input id="div-local" class="form-input" placeholder="Ex: A301" oninput="this.value=this.value.toUpperCase()" />
+      </div>
+      <div style="margin-bottom:12px">
+        <div class="form-label">Observação *</div>
+        <textarea id="div-obs" class="form-textarea" rows="2" placeholder="Descreva a divergência encontrada..."></textarea>
+      </div>
+      <div class="diverge-form-actions">
+        <button class="btn-cancel" onclick="hideDivergeForm()">Cancelar</button>
+        <button class="btn-save-diverge" id="btn-save-div" onclick="saveDivergence()" disabled>Salvar Divergência</button>
+      </div>
+    </div>
+  `;
+  document.getElementById('div-local').addEventListener('input', checkDivergeForm);
+  document.getElementById('div-obs').addEventListener('input', checkDivergeForm);
+}
+
+function checkDivergeForm() {
+  const local = document.getElementById('div-local').value;
+  const obs = document.getElementById('div-obs').value;
+  const btn = document.getElementById('btn-save-div');
+  btn.disabled = !local || !obs;
+}
+
+function hideDivergeForm() {
+  const card = document.getElementById('swipe-card');
+  if (!card) return;
+  const palletId = card.dataset.palletId;
+  const pallet = state.report.pallets.find(p => p.id === palletId);
+  const hint = document.getElementById('swipe-hint');
+  if (hint) hint.style.display = '';
+  document.getElementById('card-actions').innerHTML = `
+    <div class="card-actions">
+      <button class="btn-diverge-trigger" onclick="showDivergeForm()">❌ Não Confere</button>
+      <button class="btn-confirm-trigger" onclick="confirmPallet('${pallet.id}')">✅ Confere</button>
+    </div>
+  `;
+}
+
+function saveDivergence() {
+  const card = document.getElementById('swipe-card');
+  if (!card) return;
+  const palletId = card.dataset.palletId;
+  const pallet = state.report.pallets.find(p => p.id === palletId);
+  const localCorreto = document.getElementById('div-local').value;
+  const observacao = document.getElementById('div-obs').value;
+  if (!localCorreto || !observacao) return;
+  state.conference.divergences.push({
+    pallet,
+    data: { localCorreto, observacao },
+    timestamp: new Date().toLocaleTimeString('pt-BR'),
+  });
+  advanceConference();
+}
+
+// ─── DIVERGENCES ─────────────────────────────────────────────────────────────
+function renderDivergences() {
+  const { conference } = state;
+  if (conference.divergences.length === 0) {
+    return `<div class="empty-div">
+      <div class="empty-div-icon">✅</div>
+      <div class="empty-div-title">Sem divergências!</div>
+      <div class="empty-div-sub">Nenhuma divergência registrada até o momento.</div>
+    </div>`;
+  }
+
+  const cards = conference.divergences.map((d, i) => `
+    <div class="div-card">
+      <div class="div-card-header">
+        <div class="div-badge">⚠️ DIVERGÊNCIA #${i + 1}</div>
+        <div class="div-time">${d.timestamp}</div>
+      </div>
+      <div style="margin-bottom:10px">
+        <div class="field-label">Produto</div>
+        <div style="font-size:14px;font-weight:600;color:#e2e8f0">${d.pallet.produto}</div>
+      </div>
+      <div class="div-locations">
+        <div>
+          <div class="field-label">Local Esperado</div>
+          <div class="div-loc-expected">${d.pallet.local}</div>
+        </div>
+        <div class="div-arrow">→</div>
+        <div>
+          <div class="field-label">Local Real</div>
+          <div class="div-loc-real">${d.data.localCorreto || 'N/I'}</div>
+        </div>
+      </div>
+      <div class="div-obs">💬 ${d.data.observacao}</div>
+      <div class="div-meta">
+        <div class="div-meta-item"><div class="div-meta-label">ID</div><div class="div-meta-value">#${d.pallet.id}</div></div>
+        <div class="div-meta-item"><div class="div-meta-label">Código</div><div class="div-meta-value">${d.pallet.codigo}</div></div>
+        <div class="div-meta-item"><div class="div-meta-label">Qtd</div><div class="div-meta-value">${d.pallet.quantidade} un</div></div>
+      </div>
+    </div>
+  `).join('');
+
+  return `<div class="divergences-view">
+    <div class="div-heading">
+      <h2>Divergências</h2>
+      <p>${conference.divergences.length} ocorrência${conference.divergences.length > 1 ? 's' : ''} registrada${conference.divergences.length > 1 ? 's' : ''}</p>
+    </div>
+    ${cards}
+    <button class="btn-export">📊 Exportar Divergências (Excel)</button>
+  </div>`;
+}
+</script>
+</body>
+</html>
